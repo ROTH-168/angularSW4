@@ -1,0 +1,21 @@
+<div>
+    <h2>Product Information</h2>
+    <div>
+        <table>
+                <thead>
+                    <tr>
+                        <th>PRODUCT ID</th>
+                        <th>PRODUCT NAME</th>
+                        <th>PRICE($)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let item of products">
+                        <td>{{item.id}}</td>
+                        <td>{{item.title}}</td>
+                        <td>{{item.price}}</td>
+                    </tr>
+                </tbody>
+        </table>
+    </div>
+</div>

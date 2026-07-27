@@ -1,0 +1,159 @@
+
+    <style>
+        h1 {
+            font-size: 24px;
+            margin-bottom: 20px;
+            color: #0011ff;
+            text-align: center;
+            font-family: sans-serif;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border: 1px solid #ece7ec;
+        }
+        th {
+            background-color: #8b0ece;
+            color: white;
+            border: 1px solid #0c6abd;
+            padding: 10px;
+            text-align: left;
+        }
+        td {
+            border: 1px solid #6b006e;
+            padding: 10px;
+            text-align: left;
+            background-color: #ffffff;
+        }
+        /* Add CSS NEXT STEP */
+.btnEdit {
+width: 65px;
+height: 35px;
+background-color: #4CAF50;
+color: white;
+border: none;  
+padding: 10px 15px;
+border-radius: 5px;
+cursor: pointer;
+margin-right: 3px;
+}
+.btnDelete {
+width: 65px;
+height: 35px;
+background-color: #f44336;
+color: white;
+border: none;
+padding: 10px 15px;
+border-radius: 5px;
+cursor: pointer;
+margin-left: 3px;
+
+}
+.filter-box {
+display: flex;
+justify-content: space-between;
+margin-bottom: 15px;
+gap: 10px;
+}
+
+.filter-box input,
+.filter-box select {
+padding: 8px;
+border-radius: 5px;
+border: 1px solid #ccc;
+width: 48%;
+}
+
+
+/* Optional hover */
+.filter-box input:focus,
+.filter-box select:focus {
+outline: none;
+border-color: #667eea;
+}
+.btnEdit:hover {
+    background-color: #45a049;
+    transform: translateY(-2px);
+}
+.img:hover {
+    background-color: #fdfdfd;
+    transform: translateY(-4px);
+}
+
+.btnDelete:hover {
+    background-color: #d32f2f;
+    transform: translateY(-2px);
+}
+.btnEdit,
+.btnDelete {
+    transition: all 0.3s ease;
+}
+tbody tr:hover {
+    background-color: #474849;
+    transition: 0.3s;
+}
+    </style>
+    <h1>WELCOME TO PRODUCT INFORMATION</h1>
+<div class="filter-box">
+    <input type="text" name="Search " [(ngModel)]="searchText"
+    placeholder="Search by id or Name..">
+    <select name="Category" [(ngModel)]="selectedCategory">
+            <option value=""> All Category</option>
+            <option value="Men Watches"> Men Watches</option>
+            <option value="Women Watches">Women Watches</option>
+            
+            
+    </select>
+</div>
+
+
+<table>
+        <thead>
+             <tr>
+                    <th>ProductID</th>
+                    <th>ProductName</th>
+                    <th>Qty</th>
+                    <th>Price</th>
+                    <th>Amount</th>
+                    <th>Description</th>
+                    <th>Created Date</th>
+                    <th>CategoryName</th>
+                    <th>IMAGES</th>
+                    <th>Action</th>
+                </tr>
+        </thead>
+            <tbody>
+                @for (p of filteredProducts; track p.productid) {
+                <tr>
+                        <td>{{p.productid}}</td>
+                        <td>{{p.productname}}</td>
+                        <td>{{p.qty}} Units</td>
+                        <td>{{p.price | currency}}</td>
+                        <td>{{p.amount | currency}}</td>
+                        <td>{{p.description}}</td>
+                        <td>{{p.created_date | date:'dd/MM/yyyy'}}</td>
+                        <td>{{p.categoryname}}</td>
+                        <td>
+                            <img class="img" [src]="p.images" width="70" height="70"alt="no image">
+                        </td>
+                        <td>
+                            <button class="btnEdit" (click)="editProduct(p)" >Edit</button>
+                            <button class="btnDelete" 
+                            (click)="deleteproduct(p.productid)">Delete</button>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+        @if(showDeleteModal){
+            <div class="modal">
+                <div class="modal-content">
+                    <h2>Delele product Information</h2>
+                    <p>
+                        Are you sure do  want to delete product  id:{{seletedId}}?
+                    </p>
+                    <button class="btn-delete" (click)="confrimDelete()">Yes delete </button>
+                    <button class="cancel-btn" (click)="cancelDelete()" > Cancel </button>
+                </div>
+            </div>
+        }

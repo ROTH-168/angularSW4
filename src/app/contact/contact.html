@@ -1,0 +1,84 @@
+<div class="container col-4">
+  <h1 class="text-center h2 text-primary mb-4">
+    Welcome To Contact Us Page
+  </h1>
+  <div class="row justify-content-center align-items-center">
+    <form (ngSubmit)="saveData()">
+      
+      <!-- Fullname -->
+      <div class="form-group mb-3">
+        <label for="fullname">Fullname:</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-person"></i>
+          </span>
+          <input type="text" class="form-control" [(ngModel)]="contact.fullname" placeholder="Enter your fullname" name="fullname">
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group mb-3">
+        <label for="email">Email:</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-envelope"></i>
+          </span>
+          <input type="email" class="form-control" [(ngModel)]="contact.email" placeholder="abc@gmail.com" name="email">
+        </div>
+      </div>
+
+      <!-- Phone -->
+      <div class="form-group mb-3">
+        <label for="phone">Phone:</label>
+        <div class="input-group">
+          <span class="input-group-text">
+            <i class="bi bi-telephone"></i>
+          </span>
+          <input type="text" class="form-control" [(ngModel)]="contact.phone" placeholder="Enter your Phone number" name="phone">
+        </div>
+      </div>
+
+      <!-- Message -->
+      <div class="form-group mb-3">
+        <label for="message">Message:</label>
+        <textarea class="form-control" [(ngModel)]="contact.message" rows="4" placeholder="Write your message here..." name="message"></textarea>
+      </div>
+
+      <!-- Submit Button -->
+      <div>
+        <button type="submit" class="btn btn-primary mt-2">
+          {{ editindex === -1 ? 'Send To' : 'Update Contact' }}
+        </button>
+      </div>
+    
+    </form>   
+  </div>
+</div> 
+
+<!-- Result Section -->
+<div class="container mt-4">
+  <div class="row">
+    
+    <div class="col-md-4 mb-3" *ngFor="let item of listcontacts; let i = index">
+      <div class="card border-success shadow-sm">
+        <div class="card-body">
+          <h4 class="text-success">{{ item.fullname }}</h4>
+          <p><i class="bi bi-envelope h4 me-3 text-primary"></i>{{ item.email }}</p>
+          <p><i class="bi bi-telephone h4 me-3 text-danger"></i>{{ item.phone }}</p>
+          <p><i class="bi bi-chat-dots-fill h4 me-3 text-warning"></i>{{ item.message }}</p>
+        </div>
+        <div class="card-footer bg-white d-flex justify-content-between">
+          <!-- Button Edit (ថែម type="button") -->
+          <button type="button" class="btn btn-outline-success" (click)="editData(i)">
+            <i class="bi bi-pencil-square"></i> Edit
+          </button>
+          <!-- Button Delete (ថែម type="button" និង Trash Icon) -->
+          <button type="button" class="btn btn-outline-danger" (click)="deleteData(i)">
+            <i class="bi bi-trash"></i> Delete
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
